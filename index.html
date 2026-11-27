@@ -1,0 +1,1242 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lionel Messi | El Eterno Capitán de la Selección Argentina</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        epic: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        afa: {
+                            celeste: '#75AADB',
+                            celesteDark: '#3B7BB8',
+                            celesteLight: '#D8ECFC',
+                            navy: '#0B192C',
+                            gold: '#D4AF37',
+                            goldDark: '#B08D1E',
+                            goldLight: '#F9E79F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-afa-navy font-sans antialiased selection:bg-afa-celeste selection:text-white overflow-x-hidden relative">
+
+    <!-- DETALLES DORADOS EN LOS COSTADOS (MARCO LATERAL DE CAMPEÓN) -->
+    <div class="fixed inset-y-0 left-0 w-2 sm:w-3.5 bg-gradient-to-b from-afa-gold via-amber-300 to-afa-goldDark z-50 pointer-events-none shadow-md"></div>
+    <div class="fixed inset-y-0 right-0 w-2 sm:w-3.5 bg-gradient-to-b from-afa-gold via-amber-300 to-afa-goldDark z-50 pointer-events-none shadow-md"></div>
+
+    <!-- FONDO DE FRANJAS CELESTES Y BLANCAS VERTICALES ESTILO CAMISETA AFA -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex opacity-35">
+        <div class="w-1/5 h-full bg-afa-celesteLight"></div>
+        <div class="w-1/5 h-full bg-white"></div>
+        <div class="w-1/5 h-full bg-afa-celesteLight"></div>
+        <div class="w-1/5 h-full bg-white"></div>
+        <div class="w-1/5 h-full bg-afa-celesteLight"></div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN FLOTANTE -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-afa-gold shadow-md">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo AFA / Messi 10 -->
+                <a href="#inicio" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-afa-celeste via-white to-afa-gold p-0.5 shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-afa-navy rounded-full flex items-center justify-center">
+                            <span class="font-epic font-black text-lg sm:text-xl text-afa-gold">10</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block text-sm sm:text-base font-black tracking-wider uppercase text-afa-navy">Lionel Messi</span>
+                        <span class="block text-[10px] sm:text-xs font-extrabold tracking-widest text-afa-goldDark uppercase">★★★ Campeón del Mundo</span>
+                    </div>
+                </a>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden lg:flex items-center space-x-5 text-sm font-bold">
+                    <a href="#titulos" class="text-afa-navy hover:text-afa-celesteDark transition-colors py-2">Títulos</a>
+                    <a href="#dorsales" class="text-afa-navy hover:text-afa-celesteDark transition-colors py-2">Dorsales</a>
+                    <a href="#partidos" class="text-afa-navy hover:text-afa-celesteDark transition-colors py-2">Partidos Clave</a>
+                    <a href="#goles" class="text-afa-navy hover:text-afa-celesteDark transition-colors py-2">Goles y Asistencias</a>
+                    <a href="#collage" class="text-afa-navy hover:text-afa-celesteDark transition-colors py-2">Collage</a>
+                    <a href="#interactivo" class="px-4 py-2 rounded-full bg-gradient-to-r from-afa-gold to-amber-400 text-afa-navy font-black hover:shadow-lg transition-all border border-afa-goldDark">
+                        <i class="fa-solid fa-star mr-1"></i> Tu Opinión
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-3 rounded-xl bg-afa-celesteLight text-afa-navy hover:bg-afa-celeste hover:text-white focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b-2 border-afa-gold px-6 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#titulos" class="block px-4 py-3 rounded-xl text-base font-bold text-afa-navy hover:bg-afa-celesteLight">🏆 Vitrina de Títulos</a>
+            <a href="#dorsales" class="block px-4 py-3 rounded-xl text-base font-bold text-afa-navy hover:bg-afa-celesteLight">👕 Evolución de Dorsales</a>
+            <a href="#partidos" class="block px-4 py-3 rounded-xl text-base font-bold text-afa-navy hover:bg-afa-celesteLight">⚽ Partidos Clave</a>
+            <a href="#goles" class="block px-4 py-3 rounded-xl text-base font-bold text-afa-navy hover:bg-afa-celesteLight">🎯 Goles y Asistencias</a>
+            <a href="#collage" class="block px-4 py-3 rounded-xl text-base font-bold text-afa-navy hover:bg-afa-celesteLight">🖼️ Collage Fotográfico</a>
+            <a href="#interactivo" class="block px-4 py-3 rounded-xl text-base font-black bg-gradient-to-r from-afa-gold to-amber-400 text-afa-navy text-center mt-2">🗳️ Encuesta Interactiva</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO: PORTADA BLANCA, CELESTE Y DORADA -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 z-10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 w-full">
+            <div class="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-10 lg:p-12 border-2 border-afa-gold shadow-2xl shadow-afa-celeste/20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Columna de Texto Hero -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-gradient-to-r from-afa-goldLight/60 to-amber-100 border border-afa-gold text-afa-navy text-xs sm:text-sm font-black tracking-widest uppercase shadow-sm">
+                            <i class="fa-solid fa-star text-afa-goldDark"></i>
+                            <i class="fa-solid fa-star text-afa-goldDark"></i>
+                            <i class="fa-solid fa-star text-afa-goldDark"></i>
+                            <span class="pl-1">Campeón del Mundo & Bicampeón de América</span>
+                        </div>
+
+                        <h1 class="font-epic text-4xl sm:text-6xl lg:text-6xl font-black tracking-tight leading-tight text-afa-navy">
+                            LIONEL ANDRÉS <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-afa-celesteDark via-afa-celeste to-afa-goldDark">
+                                MESSI CUCCITTINI
+                            </span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                            De debutar con 18 años en Budapest a levantar la Copa del Mundo en Lusail y conquistar América dos veces. La historia definitiva del máximo goleador, asistidor y capitán eterno de la Selección Argentina.
+                        </p>
+
+                        <!-- Botones de Acción -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#titulos" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-afa-gold via-amber-400 to-afa-gold text-afa-navy font-black text-sm sm:text-base uppercase tracking-wider shadow-lg hover:scale-105 transition-transform text-center border border-afa-goldDark">
+                                <i class="fa-solid fa-trophy mr-2"></i> Ver Sus 6 Títulos
+                            </a>
+                            <a href="#interactivo" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-afa-celeste text-white font-black text-sm sm:text-base uppercase tracking-wider hover:bg-afa-celesteDark transition-colors text-center shadow-md">
+                                <i class="fa-solid fa-check-to-slot mr-2"></i> Votar Momentos
+                            </a>
+                        </div>
+
+                        <!-- Mini Resumen Rápido -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t-2 border-afa-celesteLight">
+                            <div class="bg-afa-celesteLight/40 p-3 rounded-2xl text-center lg:text-left">
+                                <p class="text-2xl sm:text-4xl font-black text-afa-celesteDark">6</p>
+                                <p class="text-xs sm:text-sm text-afa-navy font-bold">Títulos Oficiales</p>
+                            </div>
+                            <div class="bg-amber-50 p-3 rounded-2xl text-center lg:text-left border border-afa-gold/30">
+                                <p class="text-2xl sm:text-4xl font-black text-afa-goldDark">112+</p>
+                                <p class="text-xs sm:text-sm text-afa-navy font-bold">Goles Selección</p>
+                            </div>
+                            <div class="bg-afa-celesteLight/40 p-3 rounded-2xl text-center lg:text-left">
+                                <p class="text-2xl sm:text-4xl font-black text-afa-navy">190+</p>
+                                <p class="text-xs sm:text-sm text-afa-navy font-bold">Partidos Jugados</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Imagen Principal de Lionel Messi en Argentina -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl p-2.5 bg-gradient-to-br from-afa-celeste via-white to-afa-gold shadow-2xl border-2 border-afa-gold">
+                            <div class="relative rounded-2xl overflow-hidden bg-afa-navy aspect-[4/5]">
+                                <img 
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/800px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/800x1000/75AADB/FFFFFF?text=LIONEL+MESSI+ARGENTINA+10';" 
+                                    alt="Lionel Messi con la camiseta de la Selección Argentina en el Mundial 2022" 
+                                    class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-afa-navy via-afa-navy/20 to-transparent"></div>
+                                
+                                <!-- Insignia flotante sobre imagen -->
+                                <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-md border-2 border-afa-gold rounded-2xl px-4 py-2 text-center shadow-lg">
+                                    <span class="block text-[10px] text-afa-celesteDark font-black uppercase">Dorsal Eterno</span>
+                                    <span class="font-epic text-3xl font-black text-afa-goldDark">#10</span>
+                                </div>
+
+                                <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-afa-gold shadow-lg">
+                                    <div class="flex items-center space-x-2 text-afa-goldDark text-xs mb-1">
+                                        <i class="fa-solid fa-crown"></i>
+                                        <span class="font-black uppercase tracking-wider">Capitán Campeón del Mundo</span>
+                                    </div>
+                                    <p class="text-afa-navy font-bold text-sm sm:text-base leading-snug">
+                                        "Tanto lo busqué, tanto lo deseé... Mirá lo que es, es hermosa."
+                                    </p>
+                                    <p class="text-afa-celesteDark font-semibold text-xs mt-1">— Lusail, Qatar, 18 de diciembre de 2022</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 1: VITRINA DE TÍTULOS OFICIALES (6 TROFEOS CON FOTOS DE MESSI) -->
+    <section id="titulos" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-12 border-2 border-afa-celeste shadow-xl">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block px-4 py-1 rounded-full bg-afa-goldLight/60 text-afa-goldDark font-black tracking-widest uppercase text-xs">La Gloria Eterna</span>
+                    <h2 class="font-epic text-3xl sm:text-5xl font-black text-afa-navy mt-3">
+                        VITRINA DE <span class="text-afa-celesteDark">TÍTULOS OFICIALES</span>
+                    </h2>
+                    <p class="text-slate-600 mt-4 text-sm sm:text-base font-medium">
+                        Desde las categorías juveniles hasta conquistar absolutamente todo con la Selección Mayor. Un palmarés dorado e irrepetible.
+                    </p>
+                </div>
+
+                <!-- Filtros interactivos de trofeos -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button onclick="filtrarTitulos('todos')" class="filtro-titulo-btn px-6 py-2.5 rounded-full text-sm font-black bg-afa-celeste text-white transition-all shadow-md">
+                        Todos (6)
+                    </button>
+                    <button onclick="filtrarTitulos('mayor')" class="filtro-titulo-btn px-6 py-2.5 rounded-full text-sm font-bold bg-afa-celesteLight/60 text-afa-navy hover:bg-afa-celeste hover:text-white transition-all">
+                        Selección Mayor (4)
+                    </button>
+                    <button onclick="filtrarTitulos('juvenil')" class="filtro-titulo-btn px-6 py-2.5 rounded-full text-sm font-bold bg-afa-celesteLight/60 text-afa-navy hover:bg-afa-celeste hover:text-white transition-all">
+                        Juveniles & Olímpico (2)
+                    </button>
+                </div>
+
+                <!-- Grid de los 6 Títulos con fotos de Messi -->
+                <div id="grid-titulos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- 1. Mundial Qatar 2022 -->
+                    <article data-categoria="mayor" class="tarjeta-titulo group bg-white rounded-3xl border-2 border-afa-gold overflow-hidden shadow-xl hover:-translate-y-2 transition-all duration-300">
+                        <div class="relative h-60 overflow-hidden bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/640px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/75AADB/FFFFFF?text=MESSI+CAMPEON+QATAR+2022';" 
+                                alt="Lionel Messi Copa Mundial Qatar 2022" 
+                                class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-afa-navy/80 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gradient-to-r from-afa-gold to-amber-300 text-afa-navy font-black text-xs uppercase shadow">
+                                ★ La Tercera Estrella
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white text-afa-navy font-black text-xs shadow">
+                                2022
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-black text-afa-navy">Copa Mundial FIFA</h3>
+                                <i class="fa-solid fa-trophy text-2xl text-afa-goldDark"></i>
+                            </div>
+                            <p class="text-xs font-extrabold text-afa-celesteDark uppercase tracking-wider">Qatar • Argentina 3 (4) - (2) 3 Francia</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                La consagración definitiva. Messi anotó 7 goles (incluidos 2 en la final) y dio 3 asistencias, ganando su segundo Balón de Oro del Mundial.
+                            </p>
+                            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs font-bold text-afa-navy">
+                                <span>Goles: 7</span>
+                                <span>Asistencias: 3</span>
+                                <span class="text-afa-goldDark">MVP Torneo</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. Copa América 2021 -->
+                    <article data-categoria="mayor" class="tarjeta-titulo group bg-white rounded-3xl border-2 border-afa-celeste overflow-hidden shadow-lg hover:-translate-y-2 transition-all duration-300">
+                        <div class="relative h-60 overflow-hidden bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Lionel_Messi_NE_Revolution_Inter_Miami_7.9.25-055.jpg/640px-Lionel_Messi_NE_Revolution_Inter_Miami_7.9.25-055.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/75AADB/FFFFFF?text=MESSI+COPA+AMERICA+2021';" 
+                                alt="Lionel Messi celebrando con los brazos en alto" 
+                                class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-afa-navy/80 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-afa-celeste text-white font-black text-xs uppercase shadow">
+                                Maracanazo 2021
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white text-afa-navy font-black text-xs shadow">
+                                2021
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-black text-afa-navy">Copa América 2021</h3>
+                                <i class="fa-solid fa-award text-2xl text-afa-celesteDark"></i>
+                            </div>
+                            <p class="text-xs font-extrabold text-afa-celesteDark uppercase tracking-wider">Brasil • Final: Argentina 1 - 0 Brasil</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Rompió la sequía de 28 años sin títulos de la Mayor en pleno Maracaná. Fue goleador, máximo asistidor y mejor jugador del certamen.
+                            </p>
+                            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs font-bold text-afa-navy">
+                                <span>Goles: 4</span>
+                                <span>Asistencias: 5</span>
+                                <span class="text-afa-goldDark">MVP y Bota de Oro</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. Copa América 2024 -->
+                    <article data-categoria="mayor" class="tarjeta-titulo group bg-white rounded-3xl border-2 border-afa-celeste overflow-hidden shadow-lg hover:-translate-y-2 transition-all duration-300">
+                        <div class="relative h-60 overflow-hidden bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Lionel_Messi_20180626.jpg/640px-Lionel_Messi_20180626.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/75AADB/FFFFFF?text=MESSI+BICAMPEON+AMERICA+2024';" 
+                                alt="Lionel Messi con camiseta Argentina celebrando" 
+                                class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-afa-navy/80 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-afa-celeste text-white font-black text-xs uppercase shadow">
+                                Bicampeón América
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white text-afa-navy font-black text-xs shadow">
+                                2024
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-black text-afa-navy">Copa América 2024</h3>
+                                <i class="fa-solid fa-trophy text-2xl text-afa-celesteDark"></i>
+                            </div>
+                            <p class="text-xs font-extrabold text-afa-celesteDark uppercase tracking-wider">EE.UU. • Final: Argentina 1 - 0 Colombia</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Con este título en Miami, Messi se convirtió en el futbolista más laureado de la historia del fútbol mundial, logrando la Triple Corona consecutiva.
+                            </p>
+                            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs font-bold text-afa-navy">
+                                <span>Goles: 1</span>
+                                <span>Asistencias: 1</span>
+                                <span class="text-afa-goldDark">16ª Copa AFA</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. Finalissima 2022 -->
+                    <article data-categoria="mayor" class="tarjeta-titulo group bg-white rounded-3xl border-2 border-afa-gold/60 overflow-hidden shadow-lg hover:-translate-y-2 transition-all duration-300">
+                        <div class="relative h-60 overflow-hidden bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Argentina_vs_Peru_2017-10-05_%2837959586522%29.jpg/640px-Argentina_vs_Peru_2017-10-05_%2837959586522%29.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/75AADB/FFFFFF?text=MESSI+FINALISSIMA+WEMBLEY+2022';" 
+                                alt="Lionel Messi capitaneando a la Selección Argentina" 
+                                class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-afa-navy/80 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white text-afa-navy font-black text-xs uppercase shadow">
+                                Copa de Campeones
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-afa-gold text-afa-navy font-black text-xs shadow">
+                                2022
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-black text-afa-navy">Finalissima 2022</h3>
+                                <i class="fa-solid fa-crown text-2xl text-afa-goldDark"></i>
+                            </div>
+                            <p class="text-xs font-extrabold text-afa-celesteDark uppercase tracking-wider">Wembley, Londres • Argentina 3 - 0 Italia</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Exhibición magistral de Messi en Wembley ante la campeona de Europa. Dio dos asistencias decisivas y fue elegido mejor jugador del partido.
+                            </p>
+                            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs font-bold text-afa-navy">
+                                <span>Asistencias: 2</span>
+                                <span>Wembley</span>
+                                <span class="text-afa-goldDark">MVP Final</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 5. Medalla de Oro Juegos Olímpicos Beijing 2008 -->
+                    <article data-categoria="juvenil" class="tarjeta-titulo group bg-white rounded-3xl border-2 border-afa-gold overflow-hidden shadow-lg hover:-translate-y-2 transition-all duration-300">
+                        <div class="relative h-60 overflow-hidden bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Lionel_Messi_2008_Olympics.jpg/640px-Lionel_Messi_2008_Olympics.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/75AADB/FFFFFF?text=MESSI+ORO+OLIMPICO+BEIJING+2008';" 
+                                alt="Lionel Messi en los Juegos Olímpicos de Beijing 2008" 
+                                class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-afa-navy/80 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amber-400 text-afa-navy font-black text-xs uppercase shadow">
+                                Oro Olímpico
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white text-afa-navy font-black text-xs shadow">
+                                2008
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-black text-afa-navy">Medalla de Oro Olímpica</h3>
+                                <i class="fa-solid fa-medal text-2xl text-amber-500"></i>
+                            </div>
+                            <p class="text-xs font-extrabold text-afa-celesteDark uppercase tracking-wider">Beijing, China • Argentina 1 - 0 Nigeria</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Con el dorsal 15 en la espalda, lideró a la Sub-23 junto a Riquelme, Agüero y Di María, asistiendo al "Fideo" para el gol dorado en la final.
+                            </p>
+                            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs font-bold text-afa-navy">
+                                <span>Goles: 2</span>
+                                <span>Asistencias: 3</span>
+                                <span class="text-amber-600">Dorsal #15</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 6. Mundial Sub-20 Países Bajos 2005 -->
+                    <article data-categoria="juvenil" class="tarjeta-titulo group bg-white rounded-3xl border-2 border-afa-celeste overflow-hidden shadow-lg hover:-translate-y-2 transition-all duration-300">
+                        <div class="relative h-60 overflow-hidden bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Lionel_Messi_vs_Argentina_2006.jpg/640px-Lionel_Messi_vs_Argentina_2006.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/75AADB/FFFFFF?text=MESSI+MUNDIAL+SUB-20+2005';" 
+                                alt="Joven Lionel Messi con la Selección Argentina" 
+                                class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-afa-navy/80 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-afa-celeste text-white font-black text-xs uppercase shadow">
+                                El Primer Paso
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white text-afa-navy font-black text-xs shadow">
+                                2005
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-black text-afa-navy">Mundial Juvenil Sub-20</h3>
+                                <i class="fa-solid fa-star text-2xl text-afa-celesteDark"></i>
+                            </div>
+                            <p class="text-xs font-extrabold text-afa-celesteDark uppercase tracking-wider">Países Bajos • Argentina 2 - 1 Nigeria</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Su presentación ante el planeta. Con 18 años, marcó 2 goles de penal en la final y se llevó el Balón de Oro y la Bota de Oro del torneo.
+                            </p>
+                            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs font-bold text-afa-navy">
+                                <span>Goles: 6</span>
+                                <span>Dorsal: #18</span>
+                                <span class="text-afa-goldDark">MVP y Goleador</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: LOS DORSALES QUE UTILIZÓ MESSI EN LA SELECCIÓN -->
+    <section id="dorsales" class="py-16 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-12 border-2 border-afa-gold shadow-xl">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-block px-4 py-1 rounded-full bg-afa-celesteLight text-afa-celesteDark font-black tracking-widest uppercase text-xs">Identidad en la Espalda</span>
+                    <h2 class="font-epic text-3xl sm:text-5xl font-black text-afa-navy mt-3">
+                        LOS DORSALES DE <span class="text-afa-goldDark">MESSI EN ARGENTINA</span>
+                    </h2>
+                    <p class="text-slate-600 mt-4 text-sm sm:text-base font-medium">
+                        Antes de heredar la mítica camiseta número 10 de Diego Maradona y Juan Román Riquelme, Leo vistió otros números que marcaron sus inicios.
+                    </p>
+                </div>
+
+                <!-- Tarjetas de Camisetas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Dorsal 18 -->
+                    <div class="bg-gradient-to-b from-afa-celesteLight/40 to-white rounded-3xl p-6 border-2 border-afa-celeste/50 hover:border-afa-celeste transition-all text-center group shadow-md">
+                        <div class="w-36 h-36 mx-auto mb-4 relative flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                                <path d="M50,30 L75,20 L125,20 L150,30 L185,65 L160,90 L145,75 L145,180 L55,180 L55,75 L40,90 L15,65 Z" fill="#FFFFFF" stroke="#75AADB" stroke-width="4"/>
+                                <rect x="68" y="22" width="16" height="156" fill="#75AADB"/>
+                                <rect x="116" y="22" width="16" height="156" fill="#75AADB"/>
+                                <path d="M75,20 Q100,40 125,20" fill="none" stroke="#0B192C" stroke-width="5"/>
+                                <rect x="72" y="72" width="56" height="54" rx="8" fill="#0B192C"/>
+                                <text x="100" y="110" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="34">18</text>
+                            </svg>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-afa-celeste text-white text-xs font-bold mb-2">2005 - 2006</span>
+                        <h3 class="text-xl font-black text-afa-navy">Dorsal #18</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            El número de su debut absoluto ante Hungría en 2005 y del título Mundial Sub-20 en Países Bajos. También lo usó en su primer gol ante Croacia.
+                        </p>
+                    </div>
+
+                    <!-- Dorsal 19 -->
+                    <div class="bg-gradient-to-b from-afa-celesteLight/40 to-white rounded-3xl p-6 border-2 border-afa-celeste/50 hover:border-afa-celeste transition-all text-center group shadow-md">
+                        <div class="w-36 h-36 mx-auto mb-4 relative flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                                <path d="M50,30 L75,20 L125,20 L150,30 L185,65 L160,90 L145,75 L145,180 L55,180 L55,75 L40,90 L15,65 Z" fill="#FFFFFF" stroke="#75AADB" stroke-width="4"/>
+                                <rect x="68" y="22" width="16" height="156" fill="#75AADB"/>
+                                <rect x="116" y="22" width="16" height="156" fill="#75AADB"/>
+                                <path d="M75,20 Q100,40 125,20" fill="none" stroke="#0B192C" stroke-width="5"/>
+                                <rect x="72" y="72" width="56" height="54" rx="8" fill="#0B192C"/>
+                                <text x="100" y="110" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="34">19</text>
+                            </svg>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-afa-celeste text-white text-xs font-bold mb-2">2006 - 2008</span>
+                        <h3 class="text-xl font-black text-afa-navy">Dorsal #19</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Su camiseta en su primer Mundial (Alemania 2006), donde se convirtió en el argentino más joven en debutar y anotar en una Copa del Mundo.
+                        </p>
+                    </div>
+
+                    <!-- Dorsal 15 -->
+                    <div class="bg-gradient-to-b from-amber-50 to-white rounded-3xl p-6 border-2 border-amber-300 hover:border-afa-gold transition-all text-center group shadow-md">
+                        <div class="w-36 h-36 mx-auto mb-4 relative flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                                <path d="M50,30 L75,20 L125,20 L150,30 L185,65 L160,90 L145,75 L145,180 L55,180 L55,75 L40,90 L15,65 Z" fill="#FFFFFF" stroke="#75AADB" stroke-width="4"/>
+                                <rect x="68" y="22" width="16" height="156" fill="#75AADB"/>
+                                <rect x="116" y="22" width="16" height="156" fill="#75AADB"/>
+                                <path d="M75,20 Q100,40 125,20" fill="none" stroke="#0B192C" stroke-width="5"/>
+                                <rect x="72" y="72" width="56" height="54" rx="8" fill="#0B192C"/>
+                                <text x="100" y="110" text-anchor="middle" fill="#F4D03F" font-family="Inter, sans-serif" font-weight="900" font-size="34">15</text>
+                            </svg>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-afa-navy text-xs font-black mb-2">Agosto 2008</span>
+                        <h3 class="text-xl font-black text-afa-navy">Dorsal #15</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            En los Juegos Olímpicos de Beijing 2008 la numeración iba del 1 al 18. Como Riquelme llevaba la 10, Messi eligió la 15 y ganó la Medalla de Oro.
+                        </p>
+                    </div>
+
+                    <!-- Dorsal 10 -->
+                    <div class="bg-gradient-to-b from-afa-goldLight/50 via-amber-50 to-white rounded-3xl p-6 border-2 border-afa-gold shadow-xl text-center group relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-afa-gold to-amber-400 text-afa-navy text-[10px] font-black uppercase px-3 py-0.5 rounded-full border border-afa-goldDark">
+                            Legado Eterno
+                        </div>
+                        <div class="w-36 h-36 mx-auto mb-4 relative flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                                <path d="M50,30 L75,20 L125,20 L150,30 L185,65 L160,90 L145,75 L145,180 L55,180 L55,75 L40,90 L15,65 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="5"/>
+                                <rect x="68" y="22" width="16" height="156" fill="#75AADB"/>
+                                <rect x="116" y="22" width="16" height="156" fill="#75AADB"/>
+                                <path d="M75,20 Q100,40 125,20" fill="none" stroke="#D4AF37" stroke-width="5"/>
+                                <rect x="70" y="70" width="60" height="58" rx="10" fill="#0B192C"/>
+                                <text x="100" y="111" text-anchor="middle" fill="#D4AF37" font-family="Cinzel, serif" font-weight="900" font-size="36">10</text>
+                            </svg>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-afa-gold text-afa-navy text-xs font-black mb-2">2009 - Presente</span>
+                        <h3 class="text-xl font-black text-afa-goldDark">Dorsal #10</h3>
+                        <p class="text-sm text-slate-700 font-medium mt-2 leading-relaxed">
+                            La heredó en 2009 con Maradona como DT. Con la 10 en la espalda ganó 2 Copas América, la Finalissima y el Mundial de Qatar 2022.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: PARTIDOS CLAVE O MÁS IMPORTANTES (CON FOTOS DE MESSI) -->
+    <section id="partidos" class="py-16 relative z-10">
+        <div class="max-w-6xl mx-auto px-6 sm:px-10">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-12 border-2 border-afa-celeste shadow-xl">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-block px-4 py-1 rounded-full bg-afa-goldLight/60 text-afa-goldDark font-black tracking-widest uppercase text-xs">Noches Inolvidables</span>
+                    <h2 class="font-epic text-3xl sm:text-5xl font-black text-afa-navy mt-3">
+                        PARTIDOS <span class="text-afa-celesteDark">CLAVE E HISTÓRICOS</span>
+                    </h2>
+                    <p class="text-slate-600 mt-4 text-sm sm:text-base font-medium">
+                        Los encuentros que definieron su camino con la celeste y blanca, desde noches épicas de clasificación hasta finales eternas.
+                    </p>
+                </div>
+
+                <!-- Línea de tiempo vertical responsive -->
+                <div class="relative border-l-4 border-afa-celeste ml-3 sm:ml-6 space-y-10">
+
+                    <!-- Partido 1 -->
+                    <div class="relative pl-6 sm:pl-10">
+                        <div class="absolute -left-[14px] top-1 w-6 h-6 rounded-full bg-afa-celeste border-4 border-white shadow"></div>
+                        <div class="bg-afa-celesteLight/25 border border-afa-celeste/50 rounded-3xl p-5 sm:p-7 shadow-sm hover:shadow-md transition-all">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                <div class="lg:col-span-4">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Lionel_Messi_vs_Brazil_2012.jpg/640px-Lionel_Messi_vs_Brazil_2012.jpg" 
+                                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/75AADB/FFFFFF?text=MESSI+HAT-TRICK+VS+BRASIL+2012';" 
+                                        alt="Lionel Messi jugando contra Brasil 2012" 
+                                        class="w-full h-48 object-cover object-top rounded-2xl border-2 border-white shadow"
+                                    >
+                                </div>
+                                <div class="lg:col-span-8 space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-afa-celeste text-white text-xs font-bold">9 de Junio de 2012 • Nueva Jersey</span>
+                                        <span class="text-sm font-black text-afa-goldDark">Argentina 4 - 3 Brasil</span>
+                                    </div>
+                                    <h3 class="text-xl sm:text-2xl font-black text-afa-navy">Hat-Trick Histórico ante el Clásico Rival</h3>
+                                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                        Brasil ganaba 3-2 y Messi se cargó el equipo al hombro anotando tres goles extraordinarios, culminando con un zurdazo al ángulo desde fuera del área al minuto 85 para darle el triunfo a Argentina.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partido 2 -->
+                    <div class="relative pl-6 sm:pl-10">
+                        <div class="absolute -left-[14px] top-1 w-6 h-6 rounded-full bg-afa-celeste border-4 border-white shadow"></div>
+                        <div class="bg-afa-celesteLight/25 border border-afa-celeste/50 rounded-3xl p-5 sm:p-7 shadow-sm hover:shadow-md transition-all">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                <div class="lg:col-span-4">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Argentina_vs_Peru_2017-10-05_%2837959586522%29.jpg/640px-Argentina_vs_Peru_2017-10-05_%2837959586522%29.jpg" 
+                                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/75AADB/FFFFFF?text=MESSI+ELIMINATORIAS+QUITO+2017';" 
+                                        alt="Lionel Messi en Eliminatorias Sudamericanas 2017" 
+                                        class="w-full h-48 object-cover object-center rounded-2xl border-2 border-white shadow"
+                                    >
+                                </div>
+                                <div class="lg:col-span-8 space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-afa-celeste text-white text-xs font-bold">10 de Octubre de 2017 • Altura de Quito</span>
+                                        <span class="text-sm font-black text-afa-goldDark">Ecuador 1 - 3 Argentina</span>
+                                    </div>
+                                    <h3 class="text-xl sm:text-2xl font-black text-afa-navy">El Rescate en Quito hacia Rusia 2018</h3>
+                                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                        Argentina estaba fuera del Mundial de Rusia 2018 y caía 1-0 al primer minuto de juego. Messi anotó un triplete inolvidable en los 2.850 metros de altura de Quito para clasificar directamente a la Albiceleste.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partido 3 -->
+                    <div class="relative pl-6 sm:pl-10">
+                        <div class="absolute -left-[14px] top-1 w-6 h-6 rounded-full bg-afa-gold border-4 border-white shadow"></div>
+                        <div class="bg-amber-50/70 border-2 border-afa-gold/60 rounded-3xl p-5 sm:p-7 shadow-sm hover:shadow-md transition-all">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                <div class="lg:col-span-4">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Lionel_Messi_NE_Revolution_Inter_Miami_7.9.25-055.jpg/640px-Lionel_Messi_NE_Revolution_Inter_Miami_7.9.25-055.jpg" 
+                                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/75AADB/FFFFFF?text=MESSI+MARACANA+2021';" 
+                                        alt="Lionel Messi celebrando emocionado" 
+                                        class="w-full h-48 object-cover object-top rounded-2xl border-2 border-afa-gold shadow"
+                                    >
+                                </div>
+                                <div class="lg:col-span-8 space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-afa-gold text-afa-navy text-xs font-black">10 de Julio de 2021 • Estadio Maracaná</span>
+                                        <span class="text-sm font-black text-afa-celesteDark">Argentina 1 - 0 Brasil</span>
+                                    </div>
+                                    <h3 class="text-xl sm:text-2xl font-black text-afa-navy">El Desahogo Eterno en el Maracaná</h3>
+                                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                        Tras perder cuatro finales anteriores, Messi levantó su primer trofeo con la Selección Mayor en la casa del eterno rival gracias al golazo de Ángel Di María.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partido 4: LA FINAL DEL MUNDO -->
+                    <div class="relative pl-6 sm:pl-10">
+                        <div class="absolute -left-[16px] top-1 w-7 h-7 rounded-full bg-gradient-to-r from-afa-gold to-amber-300 border-4 border-white shadow-lg"></div>
+                        <div class="bg-gradient-to-r from-afa-celesteLight/50 via-white to-amber-50 border-2 border-afa-gold rounded-3xl p-5 sm:p-8 shadow-xl">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                <div class="lg:col-span-4">
+                                    <img 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/640px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" 
+                                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/75AADB/FFFFFF?text=MESSI+FINAL+DEL+MUNDO+2022';" 
+                                        alt="Lionel Messi en la Final del Mundial Qatar 2022" 
+                                        class="w-full h-48 object-cover object-top rounded-2xl border-2 border-afa-gold shadow"
+                                    >
+                                </div>
+                                <div class="lg:col-span-8 space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-gradient-to-r from-afa-gold to-amber-300 text-afa-navy text-xs font-black uppercase">★ 18 de Diciembre de 2022 • Final del Mundo</span>
+                                        <span class="text-sm font-black text-afa-navy">Argentina 3 (4) - (2) 3 Francia</span>
+                                    </div>
+                                    <h3 class="text-2xl sm:text-3xl font-black text-afa-goldDark">El Mejor Partido de la Historia del Fútbol</h3>
+                                    <p class="text-slate-800 font-medium text-sm sm:text-base leading-relaxed">
+                                        En la final más emocionante jamás jugada, Messi abrió el marcador de penal, participó en el contragolpe perfecto del 2-0 y anotó el 3-2 en el tiempo suplementario. Tras los penales, besó la Copa del Mundo.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: GOLES Y ASISTENCIAS MÁS IMPORTANTES (CON FOTOS DE MESSI EN ACCIÓN) -->
+    <section id="goles" class="py-16 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-12 border-2 border-afa-gold shadow-xl">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="inline-block px-4 py-1 rounded-full bg-afa-celesteLight text-afa-celesteDark font-black tracking-widest uppercase text-xs">Pura Magia Zurda</span>
+                    <h2 class="font-epic text-3xl sm:text-5xl font-black text-afa-navy mt-3">
+                        GOLES Y ASISTENCIAS <span class="text-afa-goldDark">INOLVIDABLES</span>
+                    </h2>
+                    <p class="text-slate-600 mt-4 text-sm sm:text-base font-medium">
+                        Obras de arte de Lionel Messi que quedaron grabadas en la retina de millones de hinchas.
+                    </p>
+                </div>
+
+                <!-- Pestañas para alternar entre Goles y Asistencias -->
+                <div class="flex justify-center gap-4 mb-10">
+                    <button id="tab-goles" onclick="cambiarTabMagia('goles')" class="px-6 py-3 rounded-2xl font-black text-sm uppercase tracking-wider bg-gradient-to-r from-afa-gold to-amber-300 text-afa-navy shadow-md border border-afa-goldDark transition-all">
+                        <i class="fa-solid fa-futbol mr-2"></i> Goles Icónicos
+                    </button>
+                    <button id="tab-asistencias" onclick="cambiarTabMagia('asistencias')" class="px-6 py-3 rounded-2xl font-black text-sm uppercase tracking-wider bg-afa-celesteLight text-afa-navy hover:bg-afa-celeste hover:text-white transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Asistencias Mágicas
+                    </button>
+                </div>
+
+                <!-- CONTENIDO GOLES -->
+                <div id="contenido-goles" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Gol 1 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border-2 border-afa-celeste/60 shadow-lg flex flex-col">
+                        <div class="relative h-52 bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Lionel_Messi_20180626.jpg/640px-Lionel_Messi_20180626.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x400/75AADB/FFFFFF?text=GOL+DE+MESSI+A+MEXICO+2022';" 
+                                alt="Messi gritando un gol con la Selección Argentina" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-afa-gold text-afa-navy text-xs font-black shadow">Mundial Qatar 2022</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-xl font-black text-afa-navy">El Zurdazo Salvavidas vs. México</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                    Minuto 64. Argentina estaba obligada a ganar para seguir viva en el Mundial. Di María tocó al medio y Messi sacó un misil rasante desde 25 metros pegado al palo.
+                                </p>
+                            </div>
+                            <div class="text-xs font-black text-afa-celesteDark uppercase">Fase de Grupos • 26/11/2022</div>
+                        </div>
+                    </div>
+
+                    <!-- Gol 2 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border-2 border-afa-celeste/60 shadow-lg flex flex-col">
+                        <div class="relative h-52 bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Lionel_Messi_20180626_%28cropped%29.jpg/640px-Lionel_Messi_20180626_%28cropped%29.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x400/75AADB/FFFFFF?text=TIRO+LIBRE+MESSI+VS+EEUU+2016';" 
+                                alt="Lionel Messi ejecutando un disparo con Argentina" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-afa-celeste text-white text-xs font-black shadow">Copa América 2016</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-xl font-black text-afa-navy">El Tiro Libre Imposible vs. EE.UU.</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                    Semifinal de la Copa América Centenario. Un disparo con comba perfecta al ángulo superior derecho que lo convirtió en el máximo goleador histórico de Argentina.
+                                </p>
+                            </div>
+                            <div class="text-xs font-black text-afa-celesteDark uppercase">Récord Histórico • 21/06/2016</div>
+                        </div>
+                    </div>
+
+                    <!-- Gol 3 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border-2 border-afa-celeste/60 shadow-lg flex flex-col">
+                        <div class="relative h-52 bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Lionel_Messi_vs_Nigeria_2018.jpg/640px-Lionel_Messi_vs_Nigeria_2018.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x400/75AADB/FFFFFF?text=GOLAZO+DE+MESSI+EN+MUNDIAL';" 
+                                alt="Lionel Messi controlando el balón en un Mundial" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-afa-gold text-afa-navy text-xs font-black shadow">Mundial 2014 & 2018</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-xl font-black text-afa-navy">Control Oriental y Gol vs. Nigeria</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                    Tras un pase largo de Banega en Rusia 2018, Messi bajó el balón en carrera con el muslo izquierdo, lo acomodó con el empeine y definió cruzado de derecha.
+                                </p>
+                            </div>
+                            <div class="text-xs font-black text-afa-celesteDark uppercase">San Petersburgo • 26/06/2018</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CONTENIDO ASISTENCIAS -->
+                <div id="contenido-asistencias" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Asistencia 1 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border-2 border-afa-gold shadow-lg flex flex-col">
+                        <div class="relative h-52 bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/640px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x400/75AADB/FFFFFF?text=ASISTENCIA+SIN+MIRAR+A+MOLINA';" 
+                                alt="Lionel Messi mirando el panorama en Qatar 2022" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-afa-gold text-afa-navy text-xs font-black shadow">Mundial Qatar 2022</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-xl font-black text-afa-navy">El Pase con Ojos en la Nuca a Molina</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                    Ante Países Bajos en cuartos de final, rodeado de defensores, Messi filtró un pase milimétrico sin siquiera mirar hacia donde entraba Nahuel Molina para el 1-0.
+                                </p>
+                            </div>
+                            <div class="text-xs font-black text-afa-goldDark uppercase">Cuartos de Final • 09/12/2022</div>
+                        </div>
+                    </div>
+
+                    <!-- Asistencia 2 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border-2 border-afa-gold shadow-lg flex flex-col">
+                        <div class="relative h-52 bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Lionel_Messi_vs_Brazil_2012.jpg/640px-Lionel_Messi_vs_Brazil_2012.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x400/75AADB/FFFFFF?text=GAMBETA+A+GVARDIOL+2022';" 
+                                alt="Lionel Messi gambeteando rivales con Argentina" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-afa-celeste text-white text-xs font-black shadow">Semifinal Qatar 2022</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-xl font-black text-afa-navy">El Baile a Gvardiol y Pase a Julián</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                    Con 35 años, arrancó desde mitad de cancha por la derecha, dejó atrás con giros magistrales a Joško Gvardiol y sirvió el gol en bandeja a Julián Álvarez ante Croacia.
+                                </p>
+                            </div>
+                            <div class="text-xs font-black text-afa-goldDark uppercase">Semifinal • 13/12/2022</div>
+                        </div>
+                    </div>
+
+                    <!-- Asistencia 3 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border-2 border-afa-gold shadow-lg flex flex-col">
+                        <div class="relative h-52 bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Lionel_Messi_2008_Olympics.jpg/640px-Lionel_Messi_2008_Olympics.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x400/75AADB/FFFFFF?text=ASISTENCIA+DE+ORO+A+DI+MARIA';" 
+                                alt="Lionel Messi en los Juegos Olímpicos 2008" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-amber-400 text-afa-navy text-xs font-black shadow">Juegos Olímpicos 2008</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-xl font-black text-afa-navy">El Pase Dorado a Di María en Beijing</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                    En la final olímpica frente a Nigeria, Messi habilitó al espacio a Ángel Di María, quien definió por encima del arquero para darle a Argentina la medalla de oro.
+                                </p>
+                            </div>
+                            <div class="text-xs font-black text-afa-goldDark uppercase">Final Olímpica • 23/08/2008</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: VERDADERO COLLAGE FOTOGRÁFICO ESTILO SCRAPBOOK / POLAROID ALBICELESTE -->
+    <section id="collage" class="py-16 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="bg-gradient-to-br from-afa-celesteLight/80 via-white to-amber-50/90 backdrop-blur-md rounded-3xl p-6 sm:p-12 border-2 border-afa-gold shadow-2xl">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block px-4 py-1 rounded-full bg-afa-gold text-afa-navy font-black tracking-widest uppercase text-xs shadow-sm">Álbum de Recuerdos</span>
+                    <h2 class="font-epic text-3xl sm:text-5xl font-black text-afa-navy mt-3">
+                        COLLAGE DE <span class="text-afa-celesteDark">MESSI Y LA SELECCIÓN</span>
+                    </h2>
+                    <p class="text-slate-700 mt-4 text-sm sm:text-base font-medium">
+                        Un auténtico collage fotográfico con postales superpuestas de sus distintas etapas con la celeste y blanca. Haz clic en cualquier foto para ampliarla.
+                    </p>
+                </div>
+
+                <!-- COLLAGE REAL ESTILO SCRAPBOOK / POLAROID CON INCLINACIONES Y SUPERPOSICIÓN -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-4 items-center py-4">
+                    
+                    <!-- Polaroid 1 (Inclinada izquierda) -->
+                    <div onclick="abrirModalImagen(this)" data-titulo="Juvenil Promesa (2006)" data-desc="Lionel Messi dando sus primeros pasos en la Selección Mayor con el dorsal 19." class="lg:col-span-3 bg-white p-3 pb-6 rounded-xl shadow-xl border-2 border-afa-celeste transform -rotate-2 hover:rotate-0 hover:scale-105 hover:z-20 transition-all duration-300 cursor-pointer">
+                        <div class="aspect-square overflow-hidden rounded-lg bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Lionel_Messi_vs_Argentina_2006.jpg/500px-Lionel_Messi_vs_Argentina_2006.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/500x500/75AADB/FFFFFF?text=MESSI+2006';" 
+                                alt="Messi 2006" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                        </div>
+                        <p class="mt-3 text-center font-black text-afa-navy text-sm">Los Inicios • 2006</p>
+                        <p class="text-center text-xs text-afa-celesteDark font-bold">Dorsal #19</p>
+                    </div>
+
+                    <!-- Polaroid Central Grande 2 (Destacada con marco dorado) -->
+                    <div onclick="abrirModalImagen(this)" data-titulo="Campeón del Mundo Qatar 2022" data-desc="El capitán liderando a la Scaloneta hacia la tercera estrella en Lusail." class="lg:col-span-6 bg-white p-4 pb-8 rounded-2xl shadow-2xl border-4 border-afa-gold transform rotate-1 hover:rotate-0 hover:scale-105 hover:z-20 transition-all duration-300 cursor-pointer lg:-mx-3 z-10">
+                        <div class="aspect-[16/11] overflow-hidden rounded-xl bg-afa-navy relative">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/800px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x550/75AADB/FFFFFF?text=MESSI+CAMPEON+DEL+MUNDO+2022';" 
+                                alt="Lionel Messi Mundial 2022" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                            <span class="absolute top-3 right-3 bg-afa-gold text-afa-navy text-xs font-black px-3 py-1 rounded-full shadow">★★★ CAMPEÓN 2022</span>
+                        </div>
+                        <p class="mt-4 text-center font-epic font-black text-afa-navy text-lg sm:text-xl">La Gloria Eterna en Qatar 2022</p>
+                        <p class="text-center text-xs sm:text-sm text-afa-goldDark font-bold">Balón de Oro del Mundial • 7 Goles y 3 Asistencias</p>
+                    </div>
+
+                    <!-- Polaroid 3 (Inclinada derecha) -->
+                    <div onclick="abrirModalImagen(this)" data-titulo="Medalla de Oro Beijing 2008" data-desc="Lionel Messi conquistando el Oro Olímpico en China con la Sub-23." class="lg:col-span-3 bg-white p-3 pb-6 rounded-xl shadow-xl border-2 border-amber-400 transform rotate-3 hover:rotate-0 hover:scale-105 hover:z-20 transition-all duration-300 cursor-pointer">
+                        <div class="aspect-square overflow-hidden rounded-lg bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Lionel_Messi_2008_Olympics.jpg/500px-Lionel_Messi_2008_Olympics.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/500x500/75AADB/FFFFFF?text=ORO+OLIMPICO+2008';" 
+                                alt="Messi Juegos Olímpicos 2008" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                        </div>
+                        <p class="mt-3 text-center font-black text-afa-navy text-sm">Oro Olímpico • 2008</p>
+                        <p class="text-center text-xs text-amber-600 font-bold">Beijing • Dorsal #15</p>
+                    </div>
+
+                    <!-- Fila inferior del Collage -->
+                    <!-- Polaroid 4 -->
+                    <div onclick="abrirModalImagen(this)" data-titulo="Festejo de Gol con el Alma" data-desc="El grito sagrado de gol defendiendo la camiseta más linda del mundo." class="lg:col-span-4 bg-white p-3 pb-6 rounded-xl shadow-xl border-2 border-afa-celeste transform rotate-2 hover:rotate-0 hover:scale-105 hover:z-20 transition-all duration-300 cursor-pointer">
+                        <div class="aspect-[4/3] overflow-hidden rounded-lg bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Lionel_Messi_20180626.jpg/600px-Lionel_Messi_20180626.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/75AADB/FFFFFF?text=GRITO+DE+GOL+MESSI';" 
+                                alt="Messi gritando gol con Argentina" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                        </div>
+                        <p class="mt-3 text-center font-black text-afa-navy text-base">El Grito Sagrado</p>
+                        <p class="text-center text-xs text-afa-celesteDark font-bold">Más de 112 goles con Argentina</p>
+                    </div>
+
+                    <!-- Polaroid 5 -->
+                    <div onclick="abrirModalImagen(this)" data-titulo="Capitán y Líder en Eliminatorias" data-desc="Llevando la cinta de capitán en cada rincón de Sudamérica." class="lg:col-span-4 bg-white p-3 pb-6 rounded-xl shadow-xl border-2 border-afa-gold transform -rotate-2 hover:rotate-0 hover:scale-105 hover:z-20 transition-all duration-300 cursor-pointer lg:-mt-4">
+                        <div class="aspect-[4/3] overflow-hidden rounded-lg bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Argentina_vs_Peru_2017-10-05_%2837959586522%29.jpg/600px-Argentina_vs_Peru_2017-10-05_%2837959586522%29.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/75AADB/FFFFFF?text=CAPITAN+DE+ARGENTINA';" 
+                                alt="Messi capitán de Argentina" 
+                                class="w-full h-full object-cover object-center"
+                            >
+                        </div>
+                        <p class="mt-3 text-center font-black text-afa-navy text-base">La Cinta de Capitán</p>
+                        <p class="text-center text-xs text-afa-goldDark font-bold">Líder absoluto dentro y fuera</p>
+                    </div>
+
+                    <!-- Polaroid 6 -->
+                    <div onclick="abrirModalImagen(this)" data-titulo="Gambeta Imparable" data-desc="Dejando rivales en el camino con su zurda mágica." class="lg:col-span-4 bg-white p-3 pb-6 rounded-xl shadow-xl border-2 border-afa-celeste transform rotate-1 hover:rotate-0 hover:scale-105 hover:z-20 transition-all duration-300 cursor-pointer">
+                        <div class="aspect-[4/3] overflow-hidden rounded-lg bg-afa-navy">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Lionel_Messi_vs_Nigeria_2018.jpg/600px-Lionel_Messi_vs_Nigeria_2018.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/75AADB/FFFFFF?text=MAGIA+CON+LA+10';" 
+                                alt="Messi gambeteando en el Mundial" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                        </div>
+                        <p class="mt-3 text-center font-black text-afa-navy text-base">Magia Pura en la Cancha</p>
+                        <p class="text-center text-xs text-afa-celesteDark font-bold">5 Mundiales disputados</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 6: ZONA INTERACTIVA - ¡ELIGE TUS MOMENTOS FAVORITOS DE MESSI! -->
+    <section id="interactivo" class="py-16 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-12 border-4 border-afa-gold shadow-2xl">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-afa-gold to-amber-300 text-afa-navy font-black tracking-widest uppercase text-xs shadow">
+                        <i class="fa-solid fa-fire mr-1"></i> Zona Interactiva del Hincha
+                    </span>
+                    <h2 class="font-epic text-3xl sm:text-5xl font-black text-afa-navy mt-3">
+                        TU PASIÓN <span class="text-afa-celesteDark">ALBICELESTE</span>
+                    </h2>
+                    <p class="text-slate-600 mt-4 text-sm sm:text-base font-medium">
+                        Participa en la votación de los hinchas argentinos: elige la etapa de Messi que más disfrutaste, el gol que más gritaste y el título que más celebraste.
+                    </p>
+                </div>
+
+                <!-- Grid de 3 Encuestas Interactivas -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- PREGUNTA 1: ¿Qué etapa de Messi te gustó más? -->
+                    <div class="bg-gradient-to-b from-afa-celesteLight/40 to-white rounded-3xl p-6 border-2 border-afa-celeste shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-2 text-afa-celesteDark font-black text-xs uppercase mb-2">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                                <span>Pregunta 1 de 3</span>
+                            </div>
+                            <h3 class="text-xl font-black text-afa-navy mb-4">¿Qué etapa de Messi en la Selección te gustó más?</h3>
+                            
+                            <div id="opciones-etapa" class="space-y-3">
+                                <button onclick="votar('etapa', 0)" class="w-full text-left p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-afa-celeste font-bold text-sm text-afa-navy transition-all flex justify-between items-center shadow-sm">
+                                    <span>🌱 Joven maravilla (2005-2010)</span>
+                                    <span class="text-xs text-afa-celesteDark font-black">Votar</span>
+                                </button>
+                                <button onclick="votar('etapa', 1)" class="w-full text-left p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-afa-celeste font-bold text-sm text-afa-navy transition-all flex justify-between items-center shadow-sm">
+                                    <span>⚡ Capitán imparable (2011-2018)</span>
+                                    <span class="text-xs text-afa-celesteDark font-black">Votar</span>
+                                </button>
+                                <button onclick="votar('etapa', 2)" class="w-full text-left p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-afa-gold font-bold text-sm text-afa-navy transition-all flex justify-between items-center shadow-sm">
+                                    <span>👑 La Scaloneta Dorada (2019-2024)</span>
+                                    <span class="text-xs text-afa-goldDark font-black">Votar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="resultado-etapa" class="mt-5 pt-4 border-t border-afa-celeste/30 text-xs text-slate-600 font-semibold">
+                            Haz clic en una opción para ver los votos de los hinchas.
+                        </div>
+                    </div>
+
+                    <!-- PREGUNTA 2: ¿Qué gol gritaste más? -->
+                    <div class="bg-gradient-to-b from-amber-50 to-white rounded-3xl p-6 border-2 border-afa-gold shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-2 text-afa-goldDark font-black text-xs uppercase mb-2">
+                                <i class="fa-solid fa-bullhorn"></i>
+                                <span>Pregunta 2 de 3</span>
+                            </div>
+                            <h3 class="text-xl font-black text-afa-navy mb-4">¿Qué gol de Messi gritaste con más alma?</h3>
+                            
+                            <div id="opciones-gol" class="space-y-3">
+                                <button onclick="votar('gol', 0)" class="w-full text-left p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-afa-gold font-bold text-sm text-afa-navy transition-all flex justify-between items-center shadow-sm">
+                                    <span>🚀 El zurdazo a México (Qatar 2022)</span>
+                                    <span class="text-xs text-afa-goldDark font-black">Votar</span>
+                                </button>
+                                <button onclick="votar('gol', 1)" class="w-full text-left p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-afa-gold font-bold text-sm text-afa-navy transition-all flex justify-between items-center shadow-sm">
+                                    <span>🏆 El 3-2 en la Final vs. Francia</span>
+                                    <span class="text-xs text-afa-goldDark font-black">Votar</span>
+                                </button>
+                                <button onclick="votar('gol', 2)" class="w-full text-left p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-afa-celeste font-bold text-sm text-afa-navy transition-all flex justify-between items-center shadow-sm">
+                                    <span>🎯 Tiro libre récord vs. EE.UU. (2016)</span>
+                                    <span class="text-xs text-afa-celesteDark font-black">Votar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="resultado-gol" class="mt-5 pt-4 border-t border-afa-gold/40 text-xs text-slate-600 font-semibold">
+                            Haz clic en una opción para ver los votos de los hinchas.
+                        </div>
+                    </div>
+
+                    <!-- PREGUNTA 3: ¿Qué título celebraste más? -->
+                    <div class="bg-gradient-to-b from-afa-celesteLight/40 to-white rounded-3xl p-6 border-2 border-afa-celeste shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-2 text-afa-celesteDark font-black text-xs uppercase mb-2">
+                                <i class="fa-solid fa-trophy"></i>
+                                <span>Pregunta 3 de 3</span>
+                            </div>
+                            <h3 class="text-xl font-black text-afa-navy mb-4">¿Qué título de Messi celebraste más?</h3>
+                            
+                            <div id="opciones-titulo" class="space-y-3">
+                                <button onclick="votar('titulo', 0)" class="w-full text-left p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-afa-gold font-bold text-sm text-afa-navy transition-all flex justify-between items-center shadow-sm">
+                                    <span>⭐ Mundial de Qatar 2022</span>
+                                    <span class="text-xs text-afa-goldDark font-black">Votar</span>
+                                </button>
+                                <button onclick="votar('titulo', 1)" class="w-full text-left p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-afa-celeste font-bold text-sm text-afa-navy transition-all flex justify-between items-center shadow-sm">
+                                    <span>🇧🇷 Copa América Maracaná 2021</span>
+                                    <span class="text-xs text-afa-celesteDark font-black">Votar</span>
+                                </button>
+                                <button onclick="votar('titulo', 2)" class="w-full text-left p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-afa-celeste font-bold text-sm text-afa-navy transition-all flex justify-between items-center shadow-sm">
+                                    <span>🥇 Oro Olímpico 2008 / Bicampeón 2024</span>
+                                    <span class="text-xs text-afa-celesteDark font-black">Votar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="resultado-titulo" class="mt-5 pt-4 border-t border-afa-celeste/30 text-xs text-slate-600 font-semibold">
+                            Haz clic en una opción para ver los votos de los hinchas.
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Mensaje Resumen Personalizado del Hincha -->
+                <div id="resumen-hincha" class="hidden mt-10 p-6 rounded-3xl bg-gradient-to-r from-afa-celeste via-afa-celesteDark to-afa-navy text-white text-center border-2 border-afa-gold shadow-xl">
+                    <div class="text-afa-gold text-2xl mb-2">★★★</div>
+                    <h4 class="font-epic text-xl sm:text-2xl font-black">¡GRACIAS POR DEJAR TU HUELLA ALBICELESTE!</h4>
+                    <p id="texto-resumen-hincha" class="text-sm sm:text-base mt-2 text-afa-celesteLight font-medium"></p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER TEMÁTICO ARGENTINA -->
+    <footer class="relative z-10 bg-white border-t-4 border-afa-gold py-12 text-center shadow-inner">
+        <div class="max-w-4xl mx-auto px-6 space-y-4">
+            <div class="flex justify-center items-center space-x-2 text-afa-goldDark text-xl">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star text-2xl"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h3 class="font-epic text-2xl font-black text-afa-navy tracking-wider">LIONEL MESSI • SELECCIÓN ARGENTINA</h3>
+            <p class="text-sm text-slate-600 font-medium">
+                Homenaje al capitán eterno de la Asociación del Fútbol Argentino. Blanco, celeste y dorado por siempre.
+            </p>
+            <p class="text-xs font-black text-afa-celesteDark pt-2">
+                #10 • ETERNO CAPITÁN
+            </p>
+        </div>
+    </footer>
+
+    <!-- MODAL PARA VER IMÁGENES DEL COLLAGE EN PANTALLA COMPLETA -->
+    <div id="modal-collage" class="fixed inset-0 z-50 hidden bg-afa-navy/85 backdrop-blur-md items-center justify-center p-4" onclick="cerrarModalImagen()">
+        <div class="relative max-w-3xl w-full bg-white border-4 border-afa-gold rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="cerrarModalImagen()" aria-label="Cerrar imagen" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-afa-navy text-white hover:bg-afa-gold hover:text-afa-navy flex items-center justify-center transition-colors shadow-lg">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <img id="modal-img" src="" alt="Vista ampliada" class="w-full max-h-[65vh] object-cover object-top bg-afa-navy">
+            <div class="p-6 bg-white border-t-2 border-afa-celesteLight">
+                <h3 id="modal-titulo" class="text-xl sm:text-2xl font-black text-afa-navy"></h3>
+                <p id="modal-desc" class="text-sm sm:text-base text-slate-600 mt-1 font-medium"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS DE INTERACTIVIDAD -->
+    <script>
+        // Menú móvil toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filtro de Títulos Oficiales
+        function filtrarTitulos(categoria) {
+            const tarjetas = document.querySelectorAll('.tarjeta-titulo');
+            const botones = document.querySelectorAll('.filtro-titulo-btn');
+
+            botones.forEach(btn => {
+                btn.classList.remove('bg-afa-celeste', 'text-white', 'font-black', 'shadow-md');
+                btn.classList.add('bg-afa-celesteLight/60', 'text-afa-navy', 'font-bold');
+            });
+            event.currentTarget.classList.remove('bg-afa-celesteLight/60', 'text-afa-navy', 'font-bold');
+            event.currentTarget.classList.add('bg-afa-celeste', 'text-white', 'font-black', 'shadow-md');
+
+            tarjetas.forEach(tarjeta => {
+                if (categoria === 'todos' || tarjeta.dataset.categoria === categoria) {
+                    tarjeta.classList.remove('hidden');
+                } else {
+                    tarjeta.classList.add('hidden');
+                }
+            });
+        }
+
+        // Alternar pestañas entre Goles y Asistencias
+        function cambiarTabMagia(tipo) {
+            const tabGoles = document.getElementById('tab-goles');
+            const tabAsistencias = document.getElementById('tab-asistencias');
+            const contGoles = document.getElementById('contenido-goles');
+            const contAsistencias = document.getElementById('contenido-asistencias');
+
+            if (tipo === 'goles') {
+                tabGoles.className = 'px-6 py-3 rounded-2xl font-black text-sm uppercase tracking-wider bg-gradient-to-r from-afa-gold to-amber-300 text-afa-navy shadow-md border border-afa-goldDark transition-all';
+                tabAsistencias.className = 'px-6 py-3 rounded-2xl font-black text-sm uppercase tracking-wider bg-afa-celesteLight text-afa-navy hover:bg-afa-celeste hover:text-white transition-all';
+                contGoles.classList.remove('hidden');
+                contGoles.classList.add('grid');
+                contAsistencias.classList.add('hidden');
+                contAsistencias.classList.remove('grid');
+            } else {
+                tabAsistencias.className = 'px-6 py-3 rounded-2xl font-black text-sm uppercase tracking-wider bg-afa-celeste text-white shadow-md transition-all';
+                tabGoles.className = 'px-6 py-3 rounded-2xl font-black text-sm uppercase tracking-wider bg-afa-celesteLight text-afa-navy hover:bg-afa-celeste hover:text-white transition-all';
+                contAsistencias.classList.remove('hidden');
+                contAsistencias.classList.add('grid');
+                contGoles.classList.add('hidden');
+                contGoles.classList.remove('grid');
+            }
+        }
+
+        // Modal para ampliar fotos del collage
+        function abrirModalImagen(elemento) {
+            const imgSrc = elemento.querySelector('img').src;
+            const titulo = elemento.dataset.titulo;
+            const desc = elemento.dataset.desc;
+
+            document.getElementById('modal-img').src = imgSrc;
+            document.getElementById('modal-titulo').textContent = titulo;
+            document.getElementById('modal-desc').textContent = desc;
+
+            const modal = document.getElementById('modal-collage');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function cerrarModalImagen() {
+            const modal = document.getElementById('modal-collage');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Sistema Interactivo de Votación de los Hinchas
+        const datosEncuesta = {
+            etapa: {
+                opciones: ['Joven maravilla (2005-2010)', 'Capitán imparable (2011-2018)', 'La Scaloneta Dorada (2019-2024)'],
+                votos: [145, 290, 865],
+                votado: false,
+                eleccion: ''
+            },
+            gol: {
+                opciones: ['El zurdazo a México (Qatar 2022)', 'El 3-2 en la Final vs. Francia', 'Tiro libre récord vs. EE.UU. (2016)'],
+                votos: [540, 620, 180],
+                votado: false,
+                eleccion: ''
+            },
+            titulo: {
+                opciones: ['Mundial de Qatar 2022', 'Copa América Maracaná 2021', 'Oro Olímpico 2008 / Bicampeón 2024'],
+                votos: [910, 340, 120],
+                votado: false,
+                eleccion: ''
+            }
+        };
+
+        function votar(categoria, indice) {
+            const encuesta = datosEncuesta[categoria];
+            if (!encuesta.votado) {
+                encuesta.votos[indice] += 1;
+                encuesta.votado = true;
+            }
+            encuesta.eleccion = encuesta.opciones[indice];
+
+            const totalVotos = encuesta.votos.reduce((a, b) => a + b, 0);
+            const contenedorOpciones = document.getElementById(`opciones-${categoria}`);
+            
+            let htmlBarras = '';
+            encuesta.opciones.forEach((opcion, idx) => {
+                const porcentaje = Math.round((encuesta.votos[idx] / totalVotos) * 100);
+                const esElegido = idx === indice;
+                const bordeClase = esElegido ? 'border-afa-gold bg-amber-50' : 'border-slate-200 bg-white';
+                const barraColor = esElegido ? 'bg-gradient-to-r from-afa-gold to-amber-400' : 'bg-afa-celeste';
+
+                htmlBarras += `
+                    <div class="p-3 rounded-2xl border-2 ${bordeClase} shadow-sm">
+                        <div class="flex justify-between text-xs font-black text-afa-navy mb-1.5">
+                            <span>${esElegido ? '✅ ' : ''}${opcion}</span>
+                            <span>${porcentaje}%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full ${barraColor} rounded-full transition-all duration-700" style="width: ${porcentaje}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            contenedorOpciones.innerHTML = htmlBarras;
+            document.getElementById(`resultado-${categoria}`).innerHTML = `
+                <span class="text-afa-celesteDark font-black">¡Voto registrado!</span> Total: ${totalVotos.toLocaleString()} hinchas participaron.
+            `;
+
+            // Si ya votó en las 3 categorías, mostrar resumen personalizado
+            if (datosEncuesta.etapa.votado && datosEncuesta.gol.votado && datosEncuesta.titulo.votado) {
+                const resumenBox = document.getElementById('resumen-hincha');
+                const resumenTexto = document.getElementById('texto-resumen-hincha');
+                resumenTexto.textContent = `Tu etapa favorita es "${datosEncuesta.etapa.eleccion}", el gol que más gritaste fue "${datosEncuesta.gol.eleccion}" y celebraste con el alma "${datosEncuesta.titulo.eleccion}". ¡Vamos Argentina!`;
+                resumenBox.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
+```
